@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-site/
+release/
+storage/
+.env
+.env.*
+*.log
+*.pid
+Shorts Studio.vbs
+Stop Shorts Studio.vbs
+desktop/app-profile/
