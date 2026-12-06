@@ -347,6 +347,15 @@ export default function App() {
     }
   };
 
+  const activeStageCheckIsGithubPages =
+    typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
+  const setupHref = activeStageCheckIsGithubPages
+    ? RELEASE_CONFIG.setupDownloadUrl
+    : './downloads/Shorts.Studio.Setup.1.0.0.exe';
+  const portableHref = activeStageCheckIsGithubPages
+    ? RELEASE_CONFIG.portableDownloadUrl
+    : './downloads/Shorts.Studio.1.0.0.exe';
+
   const visibleModules =
     moduleFilter === 'all' ? MODULES : MODULES.filter((m) => m.category === moduleFilter);
 
@@ -454,11 +463,19 @@ export default function App() {
               </p>
 
               <div className="hero-cta-row">
-                <a href="#download" className="btn btn-primary">
-                  <Download size={16} /> Скачать для Windows (.exe)
+                <a href={setupHref} className="btn btn-primary" download="Shorts.Studio.Setup.1.0.0.exe">
+                  <Download size={16} /> Скачать Setup (.exe · {RELEASE_CONFIG.installerSize})
+                </a>
+                <a
+                  href={RELEASE_CONFIG.githubRepoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline"
+                >
+                  <Github size={16} /> {RELEASE_CONFIG.githubRepoSlug}
                 </a>
                 <a href="#modules" className="btn btn-outline">
-                  Смотреть модули
+                  Модули
                 </a>
               </div>
 
@@ -662,7 +679,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Github size={15} /> Исходный код
+                <Github size={15} /> github.com/{RELEASE_CONFIG.githubRepoSlug}
               </a>
             </div>
 
@@ -709,11 +726,25 @@ export default function App() {
                 <div className="form-actions-row">
                   <a
                     className="btn btn-primary"
+                    href={setupHref}
+                    download="Shorts.Studio.Setup.1.0.0.exe"
+                  >
+                    <Download size={16} /> Скачать Setup ({RELEASE_CONFIG.installerSize})
+                  </a>
+                  <a
+                    className="btn btn-outline"
+                    href={portableHref}
+                    download="Shorts.Studio.1.0.0.exe"
+                  >
+                    <Download size={15} /> Portable ({RELEASE_CONFIG.portableSize})
+                  </a>
+                  <a
+                    className="btn btn-outline"
                     href={RELEASE_CONFIG.releasesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Download size={16} /> Перейти в GitHub Releases
+                    <Github size={15} /> Releases
                   </a>
                   <button type="button" className="btn btn-outline" onClick={handleCopyCheckCommand}>
                     {copiedCmd ? <CheckCircle2 size={15} /> : <Copy size={15} />}
@@ -858,6 +889,9 @@ export default function App() {
               <a href="#gallery">Атмосфера</a>
               <a href="#download">Скачать</a>
               <a href="#teams">Командам</a>
+              <a href={RELEASE_CONFIG.githubRepoUrl} target="_blank" rel="noopener noreferrer">
+                GitHub: {RELEASE_CONFIG.githubRepoSlug}
+              </a>
             </nav>
           </div>
 

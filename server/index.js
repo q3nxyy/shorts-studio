@@ -1126,8 +1126,33 @@ app.get('/api/oauth/:platform/callback', async (req, res) => {
   }
 });
 
-// Serve B2B site and production Vite build if present
+// Serve B2B site, local installer downloads, and production Vite build if present
 const distSiteDir = path.join(ROOT_DIR, 'dist-site');
+const releaseDir = path.join(ROOT_DIR, 'release');
+const ALLOWED_RELEASE_DOWNLOADS = new Map([
+  ['Shorts.Studio.Setup.1.0.0.exe', 'Shorts Studio Setup 1.0.0.exe'],
+  ['Shorts Studio Setup 1.0.0.exe', 'Shorts Studio Setup 1.0.0.exe'],
+  ['Shorts.Studio.1.0.0.exe', 'Shorts Studio 1.0.0.exe'],
+  ['Shorts Studio 1.0.0.exe', 'Shorts Studio 1.0.0.exe'],
+  ['SHA256SUMS.txt', 'SHA256SUMS.txt'],
+]);
+
+app.get('/site/downloads/:file', async (req, res) => {
+  const mappedName = ALLOWED_RELEASE_DOWNLOADS.get(req.params.file);
+  if (!mappedName) {
+    return res.status(404).send('File not found');
+  }
+  const filePath = path.join(releaseDir, mappedName);
+  try {
+    await fs.access(filePath);
+    return res.download(filePath, req.params.file);
+  } catch {
+    return res.redirect(
+      `https://github.com/q3nxyy/shorts-studio/releases/download/v1.0.0/${encodeURIComponent(req.params.file)}`,
+    );
+  }
+});
+
 app.use('/site', express.static(distSiteDir));
 
 const distDir = path.join(ROOT_DIR, 'dist');
