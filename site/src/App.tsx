@@ -347,14 +347,15 @@ export default function App() {
     }
   };
 
-  const activeStageCheckIsGithubPages =
-    typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
-  const setupHref = activeStageCheckIsGithubPages
-    ? RELEASE_CONFIG.setupDownloadUrl
-    : './downloads/Shorts.Studio.Setup.1.0.0.exe';
-  const portableHref = activeStageCheckIsGithubPages
-    ? RELEASE_CONFIG.portableDownloadUrl
-    : './downloads/Shorts.Studio.1.0.0.exe';
+  const isLocalServer =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const setupHref = isLocalServer
+    ? './downloads/Shorts.Studio.Setup.1.0.0.exe'
+    : RELEASE_CONFIG.setupDownloadUrl;
+  const portableHref = isLocalServer
+    ? './downloads/Shorts.Studio.1.0.0.exe'
+    : RELEASE_CONFIG.portableDownloadUrl;
 
   const visibleModules =
     moduleFilter === 'all' ? MODULES : MODULES.filter((m) => m.category === moduleFilter);
